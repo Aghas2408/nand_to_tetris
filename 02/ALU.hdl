@@ -40,30 +40,6 @@ CHIP ALU {
         zr,      // if (out == 0) equals 1, else 0
         ng;      // if (out < 0)  equals 1, else 0
 
-    PARTS:
-    Mux16(a= x, b[0..15]= false, sel= zx, out= x1); //zx
-
-    Not16(in= x1, out= notx1);                      //nx
-    Mux16(a= x1, b= notx1, sel= nx, out= x2);
-
-    Mux16(a= y, b[0..15]= false, sel= zy, out= y1); //zy
-
-    Not16(in= y1, out= noty1);
-    Mux16(a= y1, b= noty1, sel= ny, out= y2);       //ny
-
-    Add16(a= x2, b= y2, out= sumxy);                //f
-    And16(a= x2, b= y2, out= xandy);
-    Mux16(a= xandy, b= sumxy, sel= f, out= outf);
-
-    Not16(in= outf, out= notoutf);                 //no
-    Mux16(a= outf, b= notoutf, sel= no,
-          out= out,
-          out[15]= ng,
-          out[0..7]= low,
-          out[8..15]= high);
-
-    Or8Way(in= low, out= lowor);
-    Or8Way(in= high, out= highor);
-    Or(a= lowor, b= highor, out= anyone);
-    Not(in= anyone, out= zr);
+    
+	BUILTIN ALU;
 }
